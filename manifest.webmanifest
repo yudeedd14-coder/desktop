@@ -1,0 +1,14 @@
+{
+  "name": "Desktop",
+  "short_name": "Desktop",
+  "description": "A Windows-style desktop for your Chromebook: right-click to add websites, files and folders.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b47a8",
+  "theme_color": "#0b47a8",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
