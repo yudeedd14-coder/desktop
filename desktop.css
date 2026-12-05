@@ -1,0 +1,196 @@
+:root {
+  color-scheme: light;
+  --accent: #0067c0;
+  --font: "Segoe UI Variable Text", "Segoe UI", Roboto, "Google Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font: 13px/1.35 var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 115%, #9fd4ff 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 28% 62%, #2d7fe6 0%, transparent 62%),
+    radial-gradient(ellipse 55% 60% at 74% 38%, #4a9af5 0%, transparent 58%),
+    linear-gradient(160deg, #071f55 0%, #0b47a8 55%, #1a6fdc 100%);
+  background-size: cover;
+}
+
+/* ---------- desktop + icons ---------- */
+#desktop { position: fixed; inset: 0; }
+
+.icon {
+  position: absolute;
+  width: 84px;
+  padding: 5px 2px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+  cursor: default;
+}
+.icon:hover { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.16); }
+.icon.selected { background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.40); z-index: 2; }
+.icon:focus-visible { border-color: #fff; }
+.icon.dragging { opacity: .7; z-index: 5; }
+
+.glyph { width: 48px; height: 48px; position: relative; display: grid; place-items: center; }
+.glyph > img, .glyph > svg { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.glyph > .tile { filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.tile {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: grid; place-items: center;
+  font: 600 22px/1 var(--font); color: #fff;
+}
+.tile.fav { background: #fff; }
+.tile.fav img { width: 30px; height: 30px; object-fit: contain; }
+.glyph > svg.shortcut { position: absolute; left: -3px; bottom: -3px; width: 16px; height: 16px; filter: none; }
+
+.label {
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  max-width: 80px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 1px #000;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+.icon.selected .label { -webkit-line-clamp: 6; }
+.rename {
+  width: 82px; resize: none; overflow: hidden;
+  font: 12px/16px var(--font); text-align: center;
+  border: 1px solid var(--accent); border-radius: 2px; padding: 1px 2px;
+  outline: none; user-select: text;
+}
+
+.marquee {
+  position: fixed; pointer-events: none; z-index: 10;
+  border: 1px solid rgba(0,120,215,.9); background: rgba(0,120,215,.25);
+}
+.empty-hint {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  color: rgba(255,255,255,.75); font-size: 15px; pointer-events: none;
+  text-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+
+/* ---------- context menus (Windows 11 style) ---------- */
+#menus { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+.menu {
+  position: fixed; pointer-events: auto;
+  min-width: 230px; padding: 4px;
+  background: rgba(249,249,249,.94);
+  backdrop-filter: blur(30px) saturate(1.4);
+  border: 1px solid rgba(0,0,0,.10);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  animation: pop .12s ease-out;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-4px); } }
+.menu-item {
+  display: flex; align-items: center; gap: 12px;
+  height: 32px; padding: 0 12px 0 10px;
+  border-radius: 4px; color: #1a1a1a; white-space: nowrap;
+}
+.menu-item:hover, .menu-item.open { background: rgba(0,0,0,.06); }
+.menu-item.disabled { color: #a0a0a0; pointer-events: none; }
+.menu-item .mi-icon { width: 16px; height: 16px; flex: none; color: #333; }
+.menu-item .mi-icon svg { width: 16px; height: 16px; display: block; }
+.menu-item .mi-label { flex: 1; }
+.menu-item .mi-hint { color: #777; font-size: 12px; }
+.menu-sep { height: 1px; margin: 4px 2px; background: rgba(0,0,0,.09); }
+
+/* ---------- dialogs ---------- */
+dialog {
+  border: 1px solid rgba(0,0,0,.12); border-radius: 8px; padding: 0;
+  width: 380px; box-shadow: 0 16px 48px rgba(0,0,0,.35);
+  font: 13px/1.4 var(--font); background: #f9f9f9;
+}
+dialog::backdrop { background: rgba(0,0,0,.25); }
+dialog form { padding: 20px 22px 0; display: flex; flex-direction: column; gap: 12px; }
+dialog h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+dialog label { display: flex; flex-direction: column; gap: 4px; }
+dialog .opt { color: #777; }
+dialog input {
+  font: inherit; height: 32px; padding: 0 10px;
+  border: 1px solid #d0d0d0; border-bottom-color: #8a8a8a; border-radius: 4px;
+  background: #fff; outline: none; user-select: text;
+}
+dialog input:focus { border-bottom: 2px solid var(--accent); }
+dialog .buttons {
+  display: flex; gap: 8px; justify-content: flex-end;
+  margin: 8px -22px 0; padding: 16px 22px; background: #f0f0f0;
+  border-top: 1px solid #e3e3e3;
+}
+dialog button {
+  font: inherit; min-width: 96px; height: 32px; border-radius: 4px;
+  border: 1px solid #d0d0d0; background: #fff; cursor: pointer;
+}
+dialog button:hover { background: #f6f6f6; }
+dialog button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+dialog button.primary:hover { background: #1975c5; }
+.app-list {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  max-height: 300px; overflow: auto;
+}
+.app-list button {
+  min-width: 0; height: auto; border: 1px solid transparent; background: transparent;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  font-size: 12px;
+}
+.app-list button:hover { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.06); }
+.app-list img { width: 36px; height: 36px; }
+.app-list .tile { width: 36px; height: 36px; font-size: 18px; }
+.app-list span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-list .none { grid-column: 1 / -1; color: #666; padding: 12px 2px; }
+
+/* ---------- explorer windows ---------- */
+#windows { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+.window {
+  position: fixed; pointer-events: auto;
+  width: 640px; height: 420px; min-width: 320px; min-height: 200px;
+  resize: both; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: #f3f3f3; color: #1a1a1a;
+  border: 1px solid rgba(0,0,0,.18); border-radius: 8px;
+  box-shadow: 0 10px 36px rgba(0,0,0,.38);
+}
+.titlebar { height: 36px; flex: none; display: flex; align-items: center; gap: 8px; padding-left: 12px; }
+.titlebar .t-icon svg { width: 16px; height: 16px; display: block; }
+.titlebar .title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.win-btn { width: 46px; height: 36px; border: 0; background: transparent; font-size: 13px; cursor: default; }
+.win-btn.close:hover { background: #c42b1c; color: #fff; }
+.toolbar { display: flex; gap: 6px; align-items: center; padding: 4px 8px 8px; flex: none; }
+.toolbar .back { width: 32px; height: 28px; border: 0; border-radius: 4px; background: transparent; font-size: 16px; }
+.toolbar .back:hover:not(:disabled) { background: rgba(0,0,0,.06); }
+.toolbar .back:disabled { color: #bbb; }
+.toolbar .path {
+  flex: 1; height: 28px; line-height: 26px; padding: 0 10px;
+  background: #fff; border: 1px solid #e0e0e0; border-radius: 4px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.list { flex: 1; overflow: auto; background: #fff; padding: 4px; border-top: 1px solid #e5e5e5; }
+.row { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 4px; }
+.row svg { width: 20px; height: 20px; flex: none; }
+.row:hover { background: #e5f3ff; }
+.row.sel { background: #cce8ff; }
+.status { flex: none; height: 24px; line-height: 24px; padding: 0 12px; font-size: 12px; color: #555; }
+
+/* ---------- toast ---------- */
+#toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+  background: rgba(32,32,32,.92); color: #fff; padding: 10px 16px; border-radius: 6px;
+  opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 200;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
