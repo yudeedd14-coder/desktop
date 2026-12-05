@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Desktop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b47a8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="desktop.css">
+</head>
+<body>
+  <main id="desktop" aria-label="Desktop"></main>
+  <div id="empty-hint" class="empty-hint" hidden>Right-click the desktop and choose <b>Add Object</b></div>
+  <div id="windows"></div>
+  <div id="menus"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dlg-url">
+    <form method="dialog">
+      <h2>Add a website or web app</h2>
+      <label>Address
+        <input name="url" required placeholder="e.g. youtube.com" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Name <span class="opt">(optional)</span>
+        <input name="name" placeholder="Uses the site name" autocomplete="off">
+      </label>
+      <div class="buttons">
+        <button value="ok" class="primary">Add</button>
+        <button value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-apps">
+    <form method="dialog">
+      <h2>Add an installed app</h2>
+      <input id="app-filter" type="search" placeholder="Search apps" autocomplete="off">
+      <div id="app-list" class="app-list"></div>
+      <div class="buttons">
+        <button value="cancel">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tpl-window">
+    <section class="window">
+      <header class="titlebar">
+        <span class="t-icon"></span>
+        <span class="title"></span>
+        <button class="win-btn close" title="Close" aria-label="Close">&#x2715;</button>
+      </header>
+      <div class="toolbar">
+        <button class="back" title="Back" aria-label="Back">&#x2190;</button>
+        <div class="path"></div>
+      </div>
+      <div class="list" role="listbox"></div>
+      <footer class="status"></footer>
+    </section>
+  </template>
+
+  <script src="desktop.js"></script>
+</body>
+</html>
